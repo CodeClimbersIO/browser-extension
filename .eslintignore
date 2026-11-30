@@ -4,3 +4,4 @@ tests
 coverage
 gulpfile.js
 dist
+src/browser-polyfill.js

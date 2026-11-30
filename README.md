@@ -1,41 +1,43 @@
-# Code Climbers Browser Extension
+# Ebb Browser Monitor
 
-This is a fork of the Wakatime plugin for Jetbrains [here](https://github.com/wakatime/jetbrains-wakatime).
+Browser extension that lets the [Ebb OS Monitor](https://github.com/CodeClimbersIO/os-monitor)
+block distracting websites.
 
-Automatic time tracking for stats about your website debugging, research, documentation, etc.
+The OS Monitor can block native applications on its own, but it cannot see or
+control what happens inside the browser. This extension is the bridge: it
+reports the active tab's URL to the OS Monitor over a local WebSocket and
+redirects any tab the OS Monitor decides to block.
 
-## Features
+## How it works
 
-- TODO
+1. The background service worker discovers the OS Monitor's local WebSocket
+   server (ports 8080–8090) and connects to it.
+2. On every tab change or navigation it sends the active tab's URL to the OS
+   Monitor.
+3. When a URL is blocked, the OS Monitor replies with a `redirect_tab` message
+   and the extension navigates that tab to the configured redirect URL.
 
-## Prerequisites
+The OS Monitor is the single source of truth for blocking decisions; the
+extension keeps no blocklist of its own and clears any dynamic rules when it
+disconnects.
 
-- Install the [Code Climber's CLI](https://github.com/CodeClimbersIO/cli/tree/main)
+The toolbar popup shows whether the extension is currently connected to the OS
+Monitor.
 
-## Installation
+## Development
 
-1. Install the extension:
+```bash
+npm install
+npm run build          # builds dist/chrome and dist/firefox
+npm run build:chrome
+npm run build:firefox
+npm run dev            # watch build via nodemon
+```
 
-[![Chrome](https://wakatime.com/static/img/chrome-web-store.png)](https://chrome.google.com/webstore/detail/wakatime/jnbbnacmeggbgdjgaoojpmhdlkkpblgi)
+Load the unpacked extension from `dist/chrome` (Chrome) or `dist/firefox`
+(Firefox) while the Ebb OS Monitor is running.
 
-[![Firefox](https://wakatime.com/static/img/firefox-addon.png)](https://addons.mozilla.org/en-US/firefox/addon/wakatime/)
+## License
 
-[![Edge](https://wakatime.com/static/img/microsoft-extension.png)](https://microsoftedge.microsoft.com/addons/detail/wakatime/cdnpfnaadjmaplhghnlonephmabegadl)
-
-2. Add the [source](https://local.codeclimbers.io).
-
-3. Use Chrome like you normally do and your time will be tracked for you automatically.
-
-4. Visit [your dashboard](https://local.codeclimbers.io) to see your logged time.
-
-## Contributing 🚀
-
-Come help contribute to making it easier for coders to focus on doing what they love to do: Code!
-
-- [Contributing Guide](./docs/Contributing.md)
-
-## Licensing
-
-This project is licensed under the MIT License.
-
-Forked from [wakatime/browser-wakatime](https://github.com/wakatime/browser-wakatime) on **2024-08-03**
+MIT. Originally forked from
+[wakatime/browser-wakatime](https://github.com/wakatime/browser-wakatime).
