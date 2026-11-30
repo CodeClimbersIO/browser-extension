@@ -6,3 +6,6 @@ dist*
 
 #Jetbrains
 .idea
+.direnv
+result
+result-*

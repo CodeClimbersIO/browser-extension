@@ -1,18 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "CodeClimbers | The homepage for time tracking",
-  "description": "Track the time you spend coding and improve productivity. Private, local, and open source!",
-  "homepage_url": "https://codeclimbers.io/",
+  "name": "Ebb Browser Monitor",
+  "description": "Browser monitoring and website blocking for Ebb OS Monitor",
+  "homepage_url": "https://github.com/CodeClimbersIO/browser-extension",
   "icons": {
-    "16": "public/images/codeclimbers-16.png",
-    "48": "public/images/codeclimbers-48.png",
-    "128": "public/images/codeclimbers-128.png"
+    "16": "public/images/ebb-16.png",
+    "48": "public/images/ebb-48.png",
+    "128": "public/images/ebb-128.png"
   },
   "action": {
     "default_popup": "src/routes/popup/index.html",
-    "default_title": "CodeClimbers | The homepage for time tracking",
+    "default_title": "Ebb Browser Monitor",
     "default_icon": {
-      "38": "public/images/codeclimbers-38.png"
+      "38": "public/images/ebb-38.png"
     }
   },
   "options_ui": {
@@ -22,17 +22,22 @@
     "service_worker": "src/routes/background/background.ts",
     "type": "module"
   },
-  "chrome_url_overrides": {
-    "newtab": "src/routes/home/index.html"
-  },
-  "permissions": ["idle", "storage", "alarms", "tabs"],
+  "permissions": ["declarativeNetRequest", "storage", "tabs", "activeTab"],
+  "host_permissions": ["*://*/*"],
   "web_accessible_resources": [
     {
       "resources": [
-        "public/images/codeclimbers-128.png",
-        "public/images/codeclimbers-38.png"
+        "public/images/ebb-128.png",
+        "public/images/ebb-38.png"
       ],
       "matches": []
     }
-  ]
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "blocking_rules",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  }
 }
