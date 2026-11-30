@@ -2,7 +2,6 @@ import { crx, type ManifestV3Export } from "@crxjs/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 import { defineConfig } from "vite";
-import { CODE_CLIMBER_API_URL } from "./src/utils/constants";
 
 import fs from "fs";
 import devManifest from "./manifest.dev.json";
@@ -59,10 +58,6 @@ function browserPolyfill() {
 export default defineConfig(({ mode, ...rest }) => {
   process.env = {
     ...process.env,
-    API_URL: process.env.API_URL ?? CODE_CLIMBER_API_URL,
-    CURRENT_USER_API_URL: "/users/current",
-    HEARTBEAT_API_URL: "/users/current/heartbeats",
-    SUMMARIES_API_URL: "/users/current/summaries",
     NODE_ENV: process.env.__DEV__ !== "true" ? "production" : "development",
   };
   const buildTarget = process.env.BUILD_TARGET;

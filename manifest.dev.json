@@ -1,12 +1,12 @@
 {
   "icons": {
-    "128": "public/images/codeclimbers-128.png"
+    "128": "public/images/ebb-128.png"
   },
   "web_accessible_resources": [
     {
       "resources": [
-        "images/codeclimbers-128.png",
-        "images/codeclimbers-38.png"
+        "public/images/ebb-128.png",
+        "public/images/ebb-38.png"
       ],
       "matches": []
     }

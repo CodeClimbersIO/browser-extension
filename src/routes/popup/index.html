@@ -2,12 +2,32 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Options</title>
+    <title>Ebb Browser Monitor</title>
+    <style>
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 16px;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #1a1a1a;
+      }
+      h1 { font-size: 15px; margin: 0 0 12px; }
+      .row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: #bbb; flex: none; }
+      .dot.connected { background: #2e9e4f; }
+      .dot.disconnected { background: #d14343; }
+      .hint { margin-top: 10px; font-size: 11px; color: #777; line-height: 1.4; }
+    </style>
   </head>
-
   <body>
-    <div id="#__root"></div>
-    <script type="module" src="../../browser-polyfill.js"></script>
-    <script type="module" src="./popup.tsx"></script>
+    <h1>Ebb Browser Monitor</h1>
+    <div class="row">
+      <span id="dot" class="dot"></span>
+      <span id="status">Checking…</span>
+    </div>
+    <p class="hint">
+      Blocking is controlled by the Ebb OS Monitor running on this machine.
+    </p>
+    <script type="module" src="./popup.ts"></script>
   </body>
 </html>

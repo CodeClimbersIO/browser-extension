@@ -316,6 +316,19 @@ async function reportCurrentTab() {
 }
 
 /**
+ * Report connection status to the popup
+ */
+browser.runtime.onMessage.addListener((message: any) => {
+  if (message?.type === "get_status") {
+    return Promise.resolve({
+      connected: websocket?.readyState === WebSocket.OPEN,
+      port: currentPort,
+    });
+  }
+  return undefined;
+});
+
+/**
  * Monitor active tab changes
  */
 browser.tabs.onActivated.addListener(async () => {
